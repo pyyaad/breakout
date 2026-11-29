@@ -14,6 +14,7 @@ public class BreakoutCanvas {
     private GCanvas canvas;
     private GRect hudBar;
     private GLabel livesLabel;
+    private GLabel scoreLabel;
     private GRect paddleRect;
     private GOval ballOval;
     private GRect[][] brickRects;
@@ -33,6 +34,11 @@ public class BreakoutCanvas {
         // baseline: centers the text vertically in the bar
         double labelY = (Constants.HUD_HEIGHT + livesLabel.getAscent()) / 2;
         canvas.add(livesLabel, Constants.HUD_TEXT_MARGIN, labelY);
+
+        scoreLabel = new GLabel("Score: 0");
+        scoreLabel.setFont(Constants.HUD_FONT);
+        scoreLabel.setColor(Constants.HUD_TEXT_COLOR);
+        canvas.add(scoreLabel, 0, labelY);
 
         paddleRect = new GRect(Constants.PADDLE_WIDTH, Constants.PADDLE_HEIGHT);
         paddleRect.setFilled(true);
@@ -59,10 +65,13 @@ public class BreakoutCanvas {
         }
     }
 
-    public void render(Paddle paddle, Ball ball, int lives, Brick[][] bricks) {
+    public void render(Paddle paddle, Ball ball, int lives, int score, Brick[][] bricks) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
         livesLabel.setLabel("Lives: " + lives);
+        scoreLabel.setLabel("Score: " + score);
+        // re-center every frame: text gets wider as score grows
+        scoreLabel.setLocation((Constants.CANVAS_WIDTH - scoreLabel.getWidth()) / 2, scoreLabel.getY());
 
         for (int row = 0; row < Constants.BRICK_ROWS; row++) {
             for (int col = 0; col < Constants.BRICK_COLS; col++) {

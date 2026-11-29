@@ -21,6 +21,7 @@ public class GameEngine extends GraphicsProgram {
     private Brick[][] bricks;
     private GameState state = GameState.READY;
     private int lives;
+    private int score;
     private boolean leftPressed;
     private boolean rightPressed;
 
@@ -32,6 +33,7 @@ public class GameEngine extends GraphicsProgram {
         paddle = new Paddle(paddleX, Constants.PADDLE_Y, Constants.PADDLE_WIDTH, Constants.PADDLE_HEIGHT);
         ball = new Ball(Constants.BALL_RADIUS);
         lives = Constants.START_LIVES;
+        score = 0;
 
         createBricks();
         breakoutCanvas.addBricks(bricks);
@@ -58,7 +60,7 @@ public class GameEngine extends GraphicsProgram {
 
         while (true) {
             updateGame();
-            breakoutCanvas.render(paddle, ball, lives, bricks);
+            breakoutCanvas.render(paddle, ball, lives, score, bricks);
             pause(Constants.FRAME_DELAY);
         }
     }
@@ -103,6 +105,7 @@ public class GameEngine extends GraphicsProgram {
                 Brick brick = bricks[row][col];
                 if (!brick.isDestroyed() && ball.isTouching(brick)) {
                     brick.hit();
+                    score = score + Constants.BRICK_POINTS;
                     ball.bounceOffBrick(brick);
                     // one brick per frame, so two bricks can't flip the ball twice
                     return;

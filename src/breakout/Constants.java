@@ -49,4 +49,5 @@ public class Constants {
         new Color(90, 210, 110),
         new Color(80, 170, 240)
     };
+    public static final int BRICK_POINTS = 100;
 }
