@@ -32,4 +32,21 @@ public class Constants {
     public static final Color HUD_TEXT_COLOR = new Color(230, 230, 240);
     public static final String HUD_FONT = "SansSerif-18";
     public static final int HUD_TEXT_MARGIN = 15;
+
+    public static final int BRICK_ROWS = 5;
+    public static final int BRICK_COLS = 8;
+    public static final int BRICK_WIDTH = 85;
+    public static final int BRICK_HEIGHT = 25;
+    public static final int BRICK_GAP = 6;
+    // position of brick [0][0]
+    public static final int BRICK_LEFT = 39;
+    public static final int BRICK_TOP = 60;
+    // one color per row, top to bottom
+    public static final Color[] BRICK_COLORS = {
+        new Color(240, 80, 80),
+        new Color(245, 150, 60),
+        new Color(240, 220, 70),
+        new Color(90, 210, 110),
+        new Color(80, 170, 240)
+    };
 }

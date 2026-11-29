@@ -6,6 +6,7 @@ import acm.graphics.GOval;
 import acm.graphics.GRect;
 import breakout.Constants;
 import breakout.model.Ball;
+import breakout.model.Brick;
 import breakout.model.Paddle;
 
 public class BreakoutCanvas {
@@ -15,6 +16,7 @@ public class BreakoutCanvas {
     private GLabel livesLabel;
     private GRect paddleRect;
     private GOval ballOval;
+    private GRect[][] brickRects;
 
     public BreakoutCanvas(GCanvas canvas) {
         this.canvas = canvas;
@@ -41,6 +43,20 @@ public class BreakoutCanvas {
         ballOval.setFilled(true);
         ballOval.setColor(Constants.BALL_COLOR);
         canvas.add(ballOval);
+    }
+
+    public void addBricks(Brick[][] bricks) {
+        brickRects = new GRect[Constants.BRICK_ROWS][Constants.BRICK_COLS];
+        for (int row = 0; row < Constants.BRICK_ROWS; row++) {
+            for (int col = 0; col < Constants.BRICK_COLS; col++) {
+                Brick brick = bricks[row][col];
+                GRect brickRect = new GRect(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight());
+                brickRect.setFilled(true);
+                brickRect.setColor(Constants.BRICK_COLORS[row]);
+                canvas.add(brickRect);
+                brickRects[row][col] = brickRect;
+            }
+        }
     }
 
     public void render(Paddle paddle, Ball ball, int lives) {

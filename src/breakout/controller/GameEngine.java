@@ -8,6 +8,7 @@ import javax.swing.SwingUtilities;
 import acm.program.GraphicsProgram;
 import breakout.Constants;
 import breakout.model.Ball;
+import breakout.model.Brick;
 import breakout.model.GameState;
 import breakout.model.Paddle;
 import breakout.view.BreakoutCanvas;
@@ -17,6 +18,7 @@ public class GameEngine extends GraphicsProgram {
     private BreakoutCanvas breakoutCanvas;
     private Paddle paddle;
     private Ball ball;
+    private Brick[][] bricks;
     private GameState state = GameState.READY;
     private int lives;
     private boolean leftPressed;
@@ -31,7 +33,21 @@ public class GameEngine extends GraphicsProgram {
         ball = new Ball(Constants.BALL_RADIUS);
         lives = Constants.START_LIVES;
 
+        createBricks();
+        breakoutCanvas.addBricks(bricks);
+
         addKeyListeners();
+    }
+
+    private void createBricks() {
+        bricks = new Brick[Constants.BRICK_ROWS][Constants.BRICK_COLS];
+        for (int row = 0; row < Constants.BRICK_ROWS; row++) {
+            for (int col = 0; col < Constants.BRICK_COLS; col++) {
+                double x = Constants.BRICK_LEFT + col * (Constants.BRICK_WIDTH + Constants.BRICK_GAP);
+                double y = Constants.BRICK_TOP + row * (Constants.BRICK_HEIGHT + Constants.BRICK_GAP);
+                bricks[row][col] = new Brick(x, y, Constants.BRICK_WIDTH, Constants.BRICK_HEIGHT);
+            }
+        }
     }
 
     public void run() {
