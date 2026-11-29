@@ -16,6 +16,10 @@ public class Brick {
         this.destroyed = false;
     }
 
+    public void hit() {
+        destroyed = true;
+    }
+
     public double getX() {
         return x;
     }

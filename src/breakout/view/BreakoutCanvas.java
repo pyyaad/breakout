@@ -59,9 +59,15 @@ public class BreakoutCanvas {
         }
     }
 
-    public void render(Paddle paddle, Ball ball, int lives) {
+    public void render(Paddle paddle, Ball ball, int lives, Brick[][] bricks) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
         livesLabel.setLabel("Lives: " + lives);
+
+        for (int row = 0; row < Constants.BRICK_ROWS; row++) {
+            for (int col = 0; col < Constants.BRICK_COLS; col++) {
+                brickRects[row][col].setVisible(!bricks[row][col].isDestroyed());
+            }
+        }
     }
 }

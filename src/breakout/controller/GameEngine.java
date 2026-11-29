@@ -58,7 +58,7 @@ public class GameEngine extends GraphicsProgram {
 
         while (true) {
             updateGame();
-            breakoutCanvas.render(paddle, ball, lives);
+            breakoutCanvas.render(paddle, ball, lives, bricks);
             pause(Constants.FRAME_DELAY);
         }
     }
@@ -85,12 +85,27 @@ public class GameEngine extends GraphicsProgram {
             if (ball.getDy() > 0 && ball.isTouching(paddle)) {
                 ball.bounceOffPaddle(paddle);
             }
+            checkBrickCollisions();
             if (ball.isBelowCanvas()) {
                 lives = lives - 1;
                 if (lives == 0) {
                     state = GameState.GAME_OVER;
                 } else {
                     state = GameState.READY;
+                }
+            }
+        }
+    }
+
+    private void checkBrickCollisions() {
+        for (int row = 0; row < Constants.BRICK_ROWS; row++) {
+            for (int col = 0; col < Constants.BRICK_COLS; col++) {
+                Brick brick = bricks[row][col];
+                if (!brick.isDestroyed() && ball.isTouching(brick)) {
+                    brick.hit();
+                    ball.bounceOffBrick(brick);
+                    // one brick per frame, so two bricks can't flip the ball twice
+                    return;
                 }
             }
         }
