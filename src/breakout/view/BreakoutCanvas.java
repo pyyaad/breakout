@@ -15,6 +15,7 @@ public class BreakoutCanvas {
     private GRect hudBar;
     private GLabel livesLabel;
     private GLabel scoreLabel;
+    private GLabel highScoreLabel;
     private GRect paddleRect;
     private GOval ballOval;
     private GRect[][] brickRects;
@@ -39,6 +40,11 @@ public class BreakoutCanvas {
         scoreLabel.setFont(Constants.HUD_FONT);
         scoreLabel.setColor(Constants.HUD_TEXT_COLOR);
         canvas.add(scoreLabel, 0, labelY);
+
+        highScoreLabel = new GLabel("High Score: 0");
+        highScoreLabel.setFont(Constants.HUD_FONT);
+        highScoreLabel.setColor(Constants.HUD_TEXT_COLOR);
+        canvas.add(highScoreLabel, 0, labelY);
 
         paddleRect = new GRect(Constants.PADDLE_WIDTH, Constants.PADDLE_HEIGHT);
         paddleRect.setFilled(true);
@@ -65,13 +71,17 @@ public class BreakoutCanvas {
         }
     }
 
-    public void render(Paddle paddle, Ball ball, int lives, int score, Brick[][] bricks) {
+    public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
         livesLabel.setLabel("Lives: " + lives);
         scoreLabel.setLabel("Score: " + score);
         // re-center every frame: text gets wider as score grows
         scoreLabel.setLocation((Constants.CANVAS_WIDTH - scoreLabel.getWidth()) / 2, scoreLabel.getY());
+        highScoreLabel.setLabel("High Score: " + highScore);
+        // right-align: same margin as the lives label
+        double highScoreX = Constants.CANVAS_WIDTH - Constants.HUD_TEXT_MARGIN - highScoreLabel.getWidth();
+        highScoreLabel.setLocation(highScoreX, highScoreLabel.getY());
 
         for (int row = 0; row < Constants.BRICK_ROWS; row++) {
             for (int col = 0; col < Constants.BRICK_COLS; col++) {

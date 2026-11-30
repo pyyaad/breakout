@@ -11,6 +11,8 @@ import breakout.model.Ball;
 import breakout.model.Brick;
 import breakout.model.GameState;
 import breakout.model.Paddle;
+import breakout.storage.HighScoreStorage;
+import breakout.storage.InMemoryScoreStorage;
 import breakout.view.BreakoutCanvas;
 
 public class GameEngine extends GraphicsProgram {
@@ -22,6 +24,8 @@ public class GameEngine extends GraphicsProgram {
     private GameState state = GameState.READY;
     private int lives;
     private int score;
+    private HighScoreStorage storage;
+    private int highScore;
     private boolean leftPressed;
     private boolean rightPressed;
 
@@ -34,6 +38,9 @@ public class GameEngine extends GraphicsProgram {
         ball = new Ball(Constants.BALL_RADIUS);
         lives = Constants.START_LIVES;
         score = 0;
+        // interface type: storage can be swapped without changing the game
+        storage = new InMemoryScoreStorage();
+        highScore = storage.loadHighScore();
 
         createBricks();
         breakoutCanvas.addBricks(bricks);
@@ -60,7 +67,7 @@ public class GameEngine extends GraphicsProgram {
 
         while (true) {
             updateGame();
-            breakoutCanvas.render(paddle, ball, lives, score, bricks);
+            breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks);
             pause(Constants.FRAME_DELAY);
         }
     }
@@ -92,6 +99,10 @@ public class GameEngine extends GraphicsProgram {
                 lives = lives - 1;
                 if (lives == 0) {
                     state = GameState.GAME_OVER;
+                    if (score > highScore) {
+                        highScore = score;
+                        storage.saveHighScore(highScore);
+                    }
                 } else {
                     state = GameState.READY;
                 }
