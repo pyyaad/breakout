@@ -7,6 +7,7 @@ import acm.graphics.GRect;
 import breakout.Constants;
 import breakout.model.Ball;
 import breakout.model.Brick;
+import breakout.model.GameState;
 import breakout.model.Paddle;
 
 public class BreakoutCanvas {
@@ -16,6 +17,7 @@ public class BreakoutCanvas {
     private GLabel livesLabel;
     private GLabel scoreLabel;
     private GLabel highScoreLabel;
+    private GLabel messageLabel;
     private GRect paddleRect;
     private GOval ballOval;
     private GRect[][] brickRects;
@@ -55,6 +57,13 @@ public class BreakoutCanvas {
         ballOval.setFilled(true);
         ballOval.setColor(Constants.BALL_COLOR);
         canvas.add(ballOval);
+
+        // draw order: added after paddle and ball, so drawn above them
+        messageLabel = new GLabel("");
+        messageLabel.setFont(Constants.MESSAGE_FONT);
+        messageLabel.setColor(Constants.MESSAGE_COLOR);
+        messageLabel.setVisible(false);
+        canvas.add(messageLabel);
     }
 
     public void addBricks(Brick[][] bricks) {
@@ -71,7 +80,7 @@ public class BreakoutCanvas {
         }
     }
 
-    public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks) {
+    public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks, GameState state) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
         livesLabel.setLabel("Lives: " + lives);
@@ -82,6 +91,17 @@ public class BreakoutCanvas {
         // right-align: same margin as the lives label
         double highScoreX = Constants.CANVAS_WIDTH - Constants.HUD_TEXT_MARGIN - highScoreLabel.getWidth();
         highScoreLabel.setLocation(highScoreX, highScoreLabel.getY());
+
+        if (state == GameState.PAUSED) {
+            messageLabel.setLabel("PAUSED");
+            messageLabel.setVisible(true);
+            double messageX = (Constants.CANVAS_WIDTH - messageLabel.getWidth()) / 2;
+            // baseline: centers the text vertically on the canvas
+            double messageY = (Constants.CANVAS_HEIGHT + messageLabel.getAscent()) / 2;
+            messageLabel.setLocation(messageX, messageY);
+        } else {
+            messageLabel.setVisible(false);
+        }
 
         for (int row = 0; row < Constants.BRICK_ROWS; row++) {
             for (int col = 0; col < Constants.BRICK_COLS; col++) {

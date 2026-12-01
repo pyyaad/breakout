@@ -67,13 +67,13 @@ public class GameEngine extends GraphicsProgram {
 
         while (true) {
             updateGame();
-            breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks);
+            breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
             pause(Constants.FRAME_DELAY);
         }
     }
 
     private void updateGame() {
-        if (state == GameState.GAME_OVER) {
+        if (state == GameState.GAME_OVER || state == GameState.PAUSED) {
             return;
         }
 
@@ -135,6 +135,13 @@ public class GameEngine extends GraphicsProgram {
         if (e.getKeyCode() == KeyEvent.VK_SPACE && state == GameState.READY) {
             ball.launch();
             state = GameState.RUNNING;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_P) {
+            if (state == GameState.RUNNING) {
+                state = GameState.PAUSED;
+            } else if (state == GameState.PAUSED) {
+                state = GameState.RUNNING;
+            }
         }
     }
 
