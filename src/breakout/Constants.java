@@ -20,9 +20,9 @@ public class Constants {
 
     public static final int BALL_RADIUS = 8;
     public static final Color BALL_COLOR = new Color(255, 200, 40);
-    // pixels per frame; negative dy means up
-    public static final int BALL_START_DX = 3;
-    public static final int BALL_START_DY = -5;
+    // pixels per frame: hypot(3.6, 4.8) = 6, the spec speed
+    public static final double BALL_START_DX = 3.6;
+    public static final double BALL_START_DY = -4.8;
     public static final int MAX_BOUNCE_ANGLE = 60;
 
     public static final int START_LIVES = 3;

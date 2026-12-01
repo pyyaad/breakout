@@ -47,7 +47,7 @@ public class Ball {
     }
 
     public boolean isBelowCanvas() {
-        return y > Constants.CANVAS_HEIGHT;
+        return y + 2 * radius > Constants.CANVAS_HEIGHT;
     }
 
     public boolean isTouching(Paddle paddle) {
