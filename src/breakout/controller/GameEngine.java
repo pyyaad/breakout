@@ -3,6 +3,7 @@ package breakout.controller;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 
+import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import acm.program.GraphicsProgram;
@@ -72,7 +73,10 @@ public class GameEngine extends GraphicsProgram {
     @Override
     public void run() {
         // pack here: ACM adds menu bar after init()
-        SwingUtilities.getWindowAncestor(getGCanvas()).pack();
+        JFrame window = (JFrame) SwingUtilities.getWindowAncestor(getGCanvas());
+        window.pack();
+        // fixed size: the game is drawn for 800 x 600 only
+        window.setResizable(false);
         // focus: keys work without clicking the window first
         getGCanvas().requestFocusInWindow();
 
