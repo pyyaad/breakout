@@ -125,15 +125,19 @@ public class GameEngine extends GraphicsProgram {
                 saveHighScoreIfBetter();
             }
             if (ball.isBelowCanvas()) {
-                lives = lives - 1;
-                if (lives == 0) {
-                    state = GameState.GAME_OVER;
-                    saveHighScoreIfBetter();
-                } else {
-                    state = GameState.READY;
-                    ball.placeOnPaddle(paddle);
-                }
+                loseLife();
             }
+        }
+    }
+
+    private void loseLife() {
+        lives = lives - 1;
+        if (lives == 0) {
+            state = GameState.GAME_OVER;
+            saveHighScoreIfBetter();
+        } else {
+            state = GameState.READY;
+            ball.placeOnPaddle(paddle);
         }
     }
 
