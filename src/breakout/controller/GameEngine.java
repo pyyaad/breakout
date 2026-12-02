@@ -21,6 +21,7 @@ public class GameEngine extends GraphicsProgram {
     private Paddle paddle;
     private Ball ball;
     private Brick[][] bricks;
+    private int bricksLeft;
     private GameState state = GameState.READY;
     private int lives;
     private int score;
@@ -51,6 +52,7 @@ public class GameEngine extends GraphicsProgram {
 
     private void createBricks() {
         bricks = new Brick[Constants.BRICK_ROWS][Constants.BRICK_COLS];
+        bricksLeft = Constants.BRICK_ROWS * Constants.BRICK_COLS;
         for (int row = 0; row < Constants.BRICK_ROWS; row++) {
             for (int col = 0; col < Constants.BRICK_COLS; col++) {
                 double x = Constants.BRICK_LEFT + col * (Constants.BRICK_WIDTH + Constants.BRICK_GAP);
@@ -75,7 +77,7 @@ public class GameEngine extends GraphicsProgram {
     }
 
     private void updateGame() {
-        if (state == GameState.GAME_OVER || state == GameState.PAUSED) {
+        if (state == GameState.GAME_OVER || state == GameState.PAUSED || state == GameState.VICTORY) {
             return;
         }
 
@@ -97,18 +99,26 @@ public class GameEngine extends GraphicsProgram {
                 ball.bounceOffPaddle(paddle);
             }
             checkBrickCollisions();
+            if (bricksLeft == 0) {
+                state = GameState.VICTORY;
+                saveHighScoreIfBetter();
+            }
             if (ball.isBelowCanvas()) {
                 lives = lives - 1;
                 if (lives == 0) {
                     state = GameState.GAME_OVER;
-                    if (score > highScore) {
-                        highScore = score;
-                        storage.saveHighScore(highScore);
-                    }
+                    saveHighScoreIfBetter();
                 } else {
                     state = GameState.READY;
                 }
             }
+        }
+    }
+
+    private void saveHighScoreIfBetter() {
+        if (score > highScore) {
+            highScore = score;
+            storage.saveHighScore(highScore);
         }
     }
 
@@ -118,6 +128,7 @@ public class GameEngine extends GraphicsProgram {
                 Brick brick = bricks[row][col];
                 if (!brick.isDestroyed() && ball.isTouching(brick)) {
                     brick.hit();
+                    bricksLeft = bricksLeft - 1;
                     score = score + Constants.BRICK_POINTS;
                     ball.bounceOffBrick(brick);
                     // one brick per frame, so two bricks can't flip the ball twice

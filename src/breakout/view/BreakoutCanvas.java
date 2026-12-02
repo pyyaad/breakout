@@ -83,6 +83,8 @@ public class BreakoutCanvas {
     public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks, GameState state) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
+        // hide: a lost ball stops half below the bottom edge
+        ballOval.setVisible(state != GameState.GAME_OVER);
         livesLabel.setLabel("Lives: " + lives);
         scoreLabel.setLabel("Score: " + score);
         // re-center every frame: text gets wider as score grows
@@ -92,15 +94,24 @@ public class BreakoutCanvas {
         double highScoreX = Constants.CANVAS_WIDTH - Constants.HUD_TEXT_MARGIN - highScoreLabel.getWidth();
         highScoreLabel.setLocation(highScoreX, highScoreLabel.getY());
 
+        String message = "";
         if (state == GameState.PAUSED) {
-            messageLabel.setLabel("PAUSED");
+            message = "PAUSED";
+        } else if (state == GameState.GAME_OVER) {
+            message = "GAME OVER";
+        } else if (state == GameState.VICTORY) {
+            message = "YOU WIN! Score: " + score;
+        }
+
+        if (message.isEmpty()) {
+            messageLabel.setVisible(false);
+        } else {
+            messageLabel.setLabel(message);
             messageLabel.setVisible(true);
             double messageX = (Constants.CANVAS_WIDTH - messageLabel.getWidth()) / 2;
             // baseline: centers the text vertically on the canvas
             double messageY = (Constants.CANVAS_HEIGHT + messageLabel.getAscent()) / 2;
             messageLabel.setLocation(messageX, messageY);
-        } else {
-            messageLabel.setVisible(false);
         }
 
         for (int row = 0; row < Constants.BRICK_ROWS; row++) {
