@@ -85,7 +85,7 @@ public class GameEngine extends GraphicsProgram {
         double nextFrameTime = System.currentTimeMillis();
         while (true) {
             updateGame();
-            breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
+            renderGame();
             // fixed schedule: 60 updates per second on every PC
             nextFrameTime = nextFrameTime + Constants.FRAME_DELAY;
             double waitTime = nextFrameTime - System.currentTimeMillis();
@@ -96,6 +96,11 @@ public class GameEngine extends GraphicsProgram {
                 nextFrameTime = System.currentTimeMillis();
             }
         }
+    }
+
+    // synchronized: R can't swap objects in the middle of a drawing
+    private synchronized void renderGame() {
+        breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
     }
 
     // synchronized: keys can't change state mid-frame
