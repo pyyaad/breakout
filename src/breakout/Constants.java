@@ -35,7 +35,7 @@ public class Constants {
     public static final String HUD_FONT = "SansSerif-18";
     public static final int HUD_TEXT_MARGIN = 15;
     public static final String MESSAGE_FONT = "SansSerif-bold-36";
-    public static final Color MESSAGE_COLOR = new Color(255, 255, 255);
+    public static final Color MESSAGE_COLOR = Color.WHITE;
 
     public static final int BRICK_ROWS = 5;
     public static final int BRICK_COLS = 8;

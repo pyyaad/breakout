@@ -130,8 +130,7 @@ public class GameEngine extends GraphicsProgram {
             if (bricksLeft == 0) {
                 state = GameState.VICTORY;
                 saveHighScoreIfBetter();
-            }
-            if (ball.isBelowCanvas()) {
+            } else if (ball.isBelowCanvas()) {
                 loseLife();
             }
         }
