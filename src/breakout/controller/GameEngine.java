@@ -50,6 +50,7 @@ public class GameEngine extends GraphicsProgram {
         double paddleX = (Constants.CANVAS_WIDTH - Constants.PADDLE_WIDTH) / 2.0;
         paddle = new Paddle(paddleX, Constants.PADDLE_Y, Constants.PADDLE_WIDTH, Constants.PADDLE_HEIGHT);
         ball = new Ball(Constants.BALL_RADIUS);
+        ball.placeOnPaddle(paddle);
         lives = Constants.START_LIVES;
         score = 0;
         createBricks();
