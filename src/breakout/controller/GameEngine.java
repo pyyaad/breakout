@@ -131,6 +131,7 @@ public class GameEngine extends GraphicsProgram {
                     saveHighScoreIfBetter();
                 } else {
                     state = GameState.READY;
+                    ball.placeOnPaddle(paddle);
                 }
             }
         }
