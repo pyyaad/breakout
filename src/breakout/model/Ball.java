@@ -58,40 +58,23 @@ public class Ball {
         return overlaps(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight());
     }
 
-    // AABB collision: the two boxes overlap
-    private boolean overlaps(double otherX, double otherY, double otherWidth, double otherHeight) {
-        double ballLeft = x;
-        double ballRight = x + 2 * radius;
-        double ballTop = y;
-        double ballBottom = y + 2 * radius;
-
-        double otherLeft = otherX;
-        double otherRight = otherX + otherWidth;
-        double otherTop = otherY;
-        double otherBottom = otherY + otherHeight;
-
-        return ballLeft < otherRight
-                && ballRight > otherLeft
-                && ballTop < otherBottom
-                && ballBottom > otherTop;
+    // overlap: how many pixels the ball and the other box share on x
+    private double overlapX(double otherX, double otherWidth) {
+        return Math.min(x + 2 * radius, otherX + otherWidth) - Math.max(x, otherX);
     }
 
-    // smaller overlap = side that was hit
+    private double overlapY(double otherY, double otherHeight) {
+        return Math.min(y + 2 * radius, otherY + otherHeight) - Math.max(y, otherY);
+    }
+
+    // AABB collision: the two boxes overlap on both axes
+    private boolean overlaps(double otherX, double otherY, double otherWidth, double otherHeight) {
+        return overlapX(otherX, otherWidth) > 0 && overlapY(otherY, otherHeight) > 0;
+    }
+
+    // smaller overlap: guess which side was hit
     public void bounceOffBrick(Brick brick) {
-        double ballLeft = x;
-        double ballRight = x + 2 * radius;
-        double ballTop = y;
-        double ballBottom = y + 2 * radius;
-
-        double brickLeft = brick.getX();
-        double brickRight = brick.getX() + brick.getWidth();
-        double brickTop = brick.getY();
-        double brickBottom = brick.getY() + brick.getHeight();
-
-        double overlapX = Math.min(ballRight, brickRight) - Math.max(ballLeft, brickLeft);
-        double overlapY = Math.min(ballBottom, brickBottom) - Math.max(ballTop, brickTop);
-
-        if (overlapX < overlapY) {
+        if (overlapX(brick.getX(), brick.getWidth()) < overlapY(brick.getY(), brick.getHeight())) {
             dx = -dx;
         } else {
             dy = -dy;
