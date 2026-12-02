@@ -11,3 +11,6 @@ bin/
 # OS files
 Thumbs.db
 .DS_Store
+
+# Saved high score
+highscore.txt
