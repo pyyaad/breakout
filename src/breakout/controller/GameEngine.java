@@ -95,7 +95,7 @@ public class GameEngine extends GraphicsProgram {
             if (waitTime > 0) {
                 pause(waitTime);
             } else {
-                // late (e.g. after sleep): restart the schedule, no catch-up
+                // late: the PC was busy or asleep, so start the schedule again
                 nextFrameTime = System.currentTimeMillis();
             }
         }
