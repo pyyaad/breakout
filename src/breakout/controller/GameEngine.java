@@ -43,6 +43,8 @@ public class GameEngine extends GraphicsProgram {
 
         resetGame();
         breakoutCanvas.addBricks(bricks);
+        // first frame now, so nothing shows at (0, 0) before the loop starts
+        breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
 
         addKeyListeners();
     }
