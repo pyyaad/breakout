@@ -161,34 +161,36 @@ public class GameEngine extends GraphicsProgram {
 
     @Override
     public synchronized void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_LEFT) {
             leftPressed = true;
         }
-        if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+        if (key == KeyEvent.VK_RIGHT) {
             rightPressed = true;
         }
-        if (e.getKeyCode() == KeyEvent.VK_SPACE && state == GameState.READY) {
+        if (key == KeyEvent.VK_SPACE && state == GameState.READY) {
             ball.launch();
             state = GameState.RUNNING;
         }
-        if (e.getKeyCode() == KeyEvent.VK_P) {
+        if (key == KeyEvent.VK_P) {
             if (state == GameState.RUNNING) {
                 state = GameState.PAUSED;
             } else if (state == GameState.PAUSED) {
                 state = GameState.RUNNING;
             }
         }
-        if (e.getKeyCode() == KeyEvent.VK_R) {
+        if (key == KeyEvent.VK_R) {
             resetGame();
         }
     }
 
     @Override
-    public void keyReleased(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+    public synchronized void keyReleased(KeyEvent e) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_LEFT) {
             leftPressed = false;
         }
-        if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+        if (key == KeyEvent.VK_RIGHT) {
             rightPressed = false;
         }
     }
