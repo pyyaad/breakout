@@ -81,7 +81,8 @@ public class BreakoutCanvas {
         }
     }
 
-    public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks, GameState state) {
+    public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks, GameState state,
+            String storageName) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
         // hide: a lost ball stops partly below the bottom edge
@@ -91,7 +92,7 @@ public class BreakoutCanvas {
         // re-center every frame: text gets wider as score grows
         double scoreX = (Constants.CANVAS_WIDTH - scoreLabel.getWidth()) / 2;
         scoreLabel.setLocation(scoreX, scoreLabel.getY());
-        highScoreLabel.setLabel("High Score: " + highScore);
+        highScoreLabel.setLabel("High Score: " + highScore + " (" + storageName + ")");
         // right-align: same margin as the lives label
         double highScoreX = Constants.CANVAS_WIDTH - Constants.HUD_TEXT_MARGIN - highScoreLabel.getWidth();
         highScoreLabel.setLocation(highScoreX, highScoreLabel.getY());

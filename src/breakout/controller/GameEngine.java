@@ -12,6 +12,7 @@ import breakout.model.Ball;
 import breakout.model.Brick;
 import breakout.model.GameState;
 import breakout.model.Paddle;
+import breakout.storage.FileScoreStorage;
 import breakout.storage.HighScoreStorage;
 import breakout.storage.InMemoryScoreStorage;
 import breakout.view.BreakoutCanvas;
@@ -27,6 +28,7 @@ public class GameEngine extends GraphicsProgram {
     private int lives;
     private int score;
     private HighScoreStorage storage;
+    private String storageName;
     private int highScore;
     private boolean leftPressed;
     private boolean rightPressed;
@@ -39,12 +41,13 @@ public class GameEngine extends GraphicsProgram {
 
         // interface type: storage can be swapped without changing the game
         storage = new InMemoryScoreStorage();
+        storageName = "memory";
         highScore = storage.loadHighScore();
 
         resetGame();
         breakoutCanvas.addBricks(bricks);
         // first frame now, so nothing shows at (0, 0) before the loop starts
-        breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
+        breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state, storageName);
 
         addKeyListeners();
     }
@@ -100,7 +103,7 @@ public class GameEngine extends GraphicsProgram {
 
     // synchronized: R can't swap objects in the middle of a drawing
     private synchronized void renderGame() {
-        breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
+        breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state, storageName);
     }
 
     // synchronized: keys can't change state mid-frame
@@ -154,6 +157,22 @@ public class GameEngine extends GraphicsProgram {
         }
     }
 
+    private void switchStorage() {
+        if (storageName.equals("memory")) {
+            storage = new FileScoreStorage();
+            storageName = "file";
+        } else {
+            storage = new InMemoryScoreStorage();
+            storageName = "memory";
+        }
+        // keep the best score: switching must never lose the high score
+        int savedScore = storage.loadHighScore();
+        if (savedScore > highScore) {
+            highScore = savedScore;
+        }
+        storage.saveHighScore(highScore);
+    }
+
     private void checkBrickCollisions() {
         // biggest overlap: the brick the ball really hit
         Brick hitBrick = null;
@@ -201,6 +220,9 @@ public class GameEngine extends GraphicsProgram {
         }
         if (key == KeyEvent.VK_R) {
             resetGame();
+        }
+        if (key == KeyEvent.VK_S) {
+            switchStorage();
         }
     }
 
