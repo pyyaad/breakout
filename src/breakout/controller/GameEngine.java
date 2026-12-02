@@ -76,10 +76,19 @@ public class GameEngine extends GraphicsProgram {
         // focus: keys work without clicking the window first
         getGCanvas().requestFocusInWindow();
 
+        double nextFrameTime = System.currentTimeMillis();
         while (true) {
             updateGame();
             breakoutCanvas.render(paddle, ball, lives, score, highScore, bricks, state);
-            pause(Constants.FRAME_DELAY);
+            // fixed schedule: 60 updates per second on every PC
+            nextFrameTime = nextFrameTime + Constants.FRAME_DELAY;
+            double waitTime = nextFrameTime - System.currentTimeMillis();
+            if (waitTime > 0) {
+                pause(waitTime);
+            } else {
+                // late (e.g. after sleep): restart the schedule, no catch-up
+                nextFrameTime = System.currentTimeMillis();
+            }
         }
     }
 
