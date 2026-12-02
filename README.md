@@ -11,8 +11,6 @@ javac --release 11 -cp lib/acm.jar -sourcepath src -d out src/breakout/Main.java
 java -cp "out;lib/acm.jar" breakout.Main
 ```
 
-On macOS/Linux use `:` instead of `;` in the classpath.
-
 ## Controls
 
 - Left / Right arrows: move the paddle
