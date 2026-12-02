@@ -29,6 +29,7 @@ public class GameEngine extends GraphicsProgram {
     private boolean leftPressed;
     private boolean rightPressed;
 
+    @Override
     public void init() {
         getGCanvas().setPreferredSize(new Dimension(Constants.CANVAS_WIDTH, Constants.CANVAS_HEIGHT));
         breakoutCanvas = new BreakoutCanvas(getGCanvas());
@@ -59,6 +60,7 @@ public class GameEngine extends GraphicsProgram {
         }
     }
 
+    @Override
     public void run() {
         // pack here: ACM adds menu bar after init()
         SwingUtilities.getWindowAncestor(getGCanvas()).pack();
@@ -125,6 +127,7 @@ public class GameEngine extends GraphicsProgram {
         }
     }
 
+    @Override
     public void keyPressed(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_LEFT) {
             leftPressed = true;
@@ -145,6 +148,7 @@ public class GameEngine extends GraphicsProgram {
         }
     }
 
+    @Override
     public void keyReleased(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_LEFT) {
             leftPressed = false;
