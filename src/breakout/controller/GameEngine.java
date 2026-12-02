@@ -172,7 +172,6 @@ public class GameEngine extends GraphicsProgram {
         if (savedScore > highScore) {
             highScore = savedScore;
         }
-        storage.saveHighScore(highScore);
     }
 
     private void checkBrickCollisions() {

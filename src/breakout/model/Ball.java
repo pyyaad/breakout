@@ -25,6 +25,14 @@ public class Ball {
         dy = Constants.BALL_START_DY;
     }
 
+    public void reverseX() {
+        dx = -dx;
+    }
+
+    public void reverseY() {
+        dy = -dy;
+    }
+
     public void move() {
         x = x + dx;
         y = y + dy;
@@ -34,15 +42,15 @@ public class Ball {
     public void bounceOffWalls() {
         if (x < 0) {
             x = 0;
-            dx = -dx;
+            reverseX();
         }
         if (x + 2 * radius > Constants.CANVAS_WIDTH) {
             x = Constants.CANVAS_WIDTH - 2 * radius;
-            dx = -dx;
+            reverseX();
         }
         if (y < Constants.HUD_HEIGHT) {
             y = Constants.HUD_HEIGHT;
-            dy = -dy;
+            reverseY();
         }
     }
 
@@ -80,9 +88,9 @@ public class Ball {
     // smaller overlap: guess which side was hit
     public void bounceOffBrick(Brick brick) {
         if (overlapX(brick.getX(), brick.getWidth()) < overlapY(brick.getY(), brick.getHeight())) {
-            dx = -dx;
+            reverseX();
         } else {
-            dy = -dy;
+            reverseY();
         }
     }
 
