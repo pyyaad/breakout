@@ -72,6 +72,11 @@ public class Ball {
         return overlapX(otherX, otherWidth) > 0 && overlapY(otherY, otherHeight) > 0;
     }
 
+    // overlap area: how much of the ball is inside the brick
+    public double overlapArea(Brick brick) {
+        return overlapX(brick.getX(), brick.getWidth()) * overlapY(brick.getY(), brick.getHeight());
+    }
+
     // smaller overlap: guess which side was hit
     public void bounceOffBrick(Brick brick) {
         if (overlapX(brick.getX(), brick.getWidth()) < overlapY(brick.getY(), brick.getHeight())) {

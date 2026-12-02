@@ -149,18 +149,27 @@ public class GameEngine extends GraphicsProgram {
     }
 
     private void checkBrickCollisions() {
+        // biggest overlap: the brick the ball really hit
+        Brick hitBrick = null;
+        double biggestArea = 0;
         for (int row = 0; row < Constants.BRICK_ROWS; row++) {
             for (int col = 0; col < Constants.BRICK_COLS; col++) {
                 Brick brick = bricks[row][col];
                 if (!brick.isDestroyed() && ball.isTouching(brick)) {
-                    brick.hit();
-                    bricksLeft = bricksLeft - 1;
-                    score = score + Constants.BRICK_POINTS;
-                    ball.bounceOffBrick(brick);
-                    // one brick per frame, so two bricks can't flip the ball twice
-                    return;
+                    double area = ball.overlapArea(brick);
+                    if (area > biggestArea) {
+                        biggestArea = area;
+                        hitBrick = brick;
+                    }
                 }
             }
+        }
+        // one brick per frame, so two bricks can't flip the ball twice
+        if (hitBrick != null) {
+            hitBrick.hit();
+            bricksLeft = bricksLeft - 1;
+            score = score + Constants.BRICK_POINTS;
+            ball.bounceOffBrick(hitBrick);
         }
     }
 
