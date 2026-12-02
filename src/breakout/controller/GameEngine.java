@@ -32,6 +32,8 @@ public class GameEngine extends GraphicsProgram {
     private int highScore;
     private boolean leftPressed;
     private boolean rightPressed;
+    private boolean pauseKeyDown;
+    private boolean storageKeyDown;
 
     @Override
     public void init() {
@@ -211,18 +213,21 @@ public class GameEngine extends GraphicsProgram {
             ball.launch();
             state = GameState.RUNNING;
         }
-        if (key == KeyEvent.VK_P) {
+        // auto-repeat: a held key fires keyPressed again and again
+        if (key == KeyEvent.VK_P && !pauseKeyDown) {
             if (state == GameState.RUNNING) {
                 state = GameState.PAUSED;
             } else if (state == GameState.PAUSED) {
                 state = GameState.RUNNING;
             }
+            pauseKeyDown = true;
         }
         if (key == KeyEvent.VK_R) {
             resetGame();
         }
-        if (key == KeyEvent.VK_S) {
+        if (key == KeyEvent.VK_S && !storageKeyDown) {
             switchStorage();
+            storageKeyDown = true;
         }
     }
 
@@ -234,6 +239,12 @@ public class GameEngine extends GraphicsProgram {
         }
         if (key == KeyEvent.VK_RIGHT) {
             rightPressed = false;
+        }
+        if (key == KeyEvent.VK_P) {
+            pauseKeyDown = false;
+        }
+        if (key == KeyEvent.VK_S) {
+            storageKeyDown = false;
         }
     }
 }
