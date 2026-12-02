@@ -89,10 +89,10 @@ public class GameEngine extends GraphicsProgram {
             return;
         }
 
-        if (leftPressed) {
+        if (leftPressed && !rightPressed) {
             paddle.moveLeft();
         }
-        if (rightPressed) {
+        if (rightPressed && !leftPressed) {
             paddle.moveRight();
         }
 
