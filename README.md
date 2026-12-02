@@ -1,12 +1,12 @@
 # Breakout
 
-A Breakout game written in Java. This is phase 1 of the Advanced Programming course project.
+A Breakout game in Java with the ACM library, made for phase 1 of the Advanced Programming course project.
 
-**Status:** work in progress.
+**Status:** phase 1 complete.
 
 ## Built with
 
-- Java
+- Java (JDK 11 or newer, compiled with `--release 11`)
 - ACM graphics library (`lib/acm.jar`)
 
 ## How to run
@@ -19,3 +19,24 @@ java -cp "out;lib/acm.jar" breakout.Main
 ```
 
 On macOS/Linux, use `:` instead of `;` in the classpath.
+
+## Controls
+
+- Left / Right arrows: move the paddle
+- Space: launch the ball
+- P: pause and resume
+- R: restart at any time
+
+## Rules
+
+- You have 3 lives.
+- Each brick is worth 100 points.
+- Clearing all 40 bricks wins the game.
+- The high score is kept while the program runs (in memory).
+
+## Project structure
+
+- `model`: game objects and rules (Paddle, Ball, Brick, GameState), no graphics
+- `view`: BreakoutCanvas, draws the game
+- `controller`: GameEngine, game loop and keys
+- `storage`: HighScoreStorage interface and InMemoryScoreStorage

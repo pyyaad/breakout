@@ -83,7 +83,7 @@ public class BreakoutCanvas {
     public void render(Paddle paddle, Ball ball, int lives, int score, int highScore, Brick[][] bricks, GameState state) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballOval.setLocation(ball.getX(), ball.getY());
-        // hide: a lost ball stops half below the bottom edge
+        // hide: a lost ball stops partly below the bottom edge
         ballOval.setVisible(state != GameState.GAME_OVER);
         livesLabel.setLabel("Lives: " + lives);
         scoreLabel.setLabel("Score: " + score);

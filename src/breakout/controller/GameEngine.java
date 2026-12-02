@@ -32,6 +32,7 @@ public class GameEngine extends GraphicsProgram {
 
     @Override
     public void init() {
+        setTitle(Constants.WINDOW_TITLE);
         getGCanvas().setPreferredSize(new Dimension(Constants.CANVAS_WIDTH, Constants.CANVAS_HEIGHT));
         breakoutCanvas = new BreakoutCanvas(getGCanvas());
 
