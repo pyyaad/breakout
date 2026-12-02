@@ -31,21 +31,15 @@ public class BreakoutCanvas {
         hudBar.setColor(Constants.HUD_COLOR);
         canvas.add(hudBar);
 
-        livesLabel = new GLabel("Lives: " + Constants.START_LIVES);
-        livesLabel.setFont(Constants.HUD_FONT);
-        livesLabel.setColor(Constants.HUD_TEXT_COLOR);
+        livesLabel = makeHudLabel("Lives: " + Constants.START_LIVES);
         // baseline: centers the text vertically in the bar
         double labelY = (Constants.HUD_HEIGHT + livesLabel.getAscent()) / 2;
         canvas.add(livesLabel, Constants.HUD_TEXT_MARGIN, labelY);
 
-        scoreLabel = new GLabel("Score: 0");
-        scoreLabel.setFont(Constants.HUD_FONT);
-        scoreLabel.setColor(Constants.HUD_TEXT_COLOR);
+        scoreLabel = makeHudLabel("Score: 0");
         canvas.add(scoreLabel, 0, labelY);
 
-        highScoreLabel = new GLabel("High Score: 0");
-        highScoreLabel.setFont(Constants.HUD_FONT);
-        highScoreLabel.setColor(Constants.HUD_TEXT_COLOR);
+        highScoreLabel = makeHudLabel("High Score: 0");
         canvas.add(highScoreLabel, 0, labelY);
 
         paddleRect = new GRect(Constants.PADDLE_WIDTH, Constants.PADDLE_HEIGHT);
@@ -64,6 +58,13 @@ public class BreakoutCanvas {
         messageLabel.setColor(Constants.MESSAGE_COLOR);
         messageLabel.setVisible(false);
         canvas.add(messageLabel);
+    }
+
+    private GLabel makeHudLabel(String text) {
+        GLabel label = new GLabel(text);
+        label.setFont(Constants.HUD_FONT);
+        label.setColor(Constants.HUD_TEXT_COLOR);
+        return label;
     }
 
     public void addBricks(Brick[][] bricks) {
@@ -88,7 +89,8 @@ public class BreakoutCanvas {
         livesLabel.setLabel("Lives: " + lives);
         scoreLabel.setLabel("Score: " + score);
         // re-center every frame: text gets wider as score grows
-        scoreLabel.setLocation((Constants.CANVAS_WIDTH - scoreLabel.getWidth()) / 2, scoreLabel.getY());
+        double scoreX = (Constants.CANVAS_WIDTH - scoreLabel.getWidth()) / 2;
+        scoreLabel.setLocation(scoreX, scoreLabel.getY());
         highScoreLabel.setLabel("High Score: " + highScore);
         // right-align: same margin as the lives label
         double highScoreX = Constants.CANVAS_WIDTH - Constants.HUD_TEXT_MARGIN - highScoreLabel.getWidth();
