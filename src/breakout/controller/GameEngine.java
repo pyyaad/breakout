@@ -22,32 +22,38 @@ public class GameEngine extends GraphicsProgram {
     private Ball ball;
     private Brick[][] bricks;
     private int bricksLeft;
-    private GameState state = GameState.READY;
+    private GameState state;
     private int lives;
     private int score;
     private HighScoreStorage storage;
     private int highScore;
     private boolean leftPressed;
     private boolean rightPressed;
+    private boolean resetRequested;
 
     @Override
     public void init() {
         getGCanvas().setPreferredSize(new Dimension(Constants.CANVAS_WIDTH, Constants.CANVAS_HEIGHT));
         breakoutCanvas = new BreakoutCanvas(getGCanvas());
 
+        // interface type: storage can be swapped without changing the game
+        storage = new InMemoryScoreStorage();
+        highScore = storage.loadHighScore();
+
+        resetGame();
+        breakoutCanvas.addBricks(bricks);
+
+        addKeyListeners();
+    }
+
+    private void resetGame() {
         double paddleX = (Constants.CANVAS_WIDTH - Constants.PADDLE_WIDTH) / 2.0;
         paddle = new Paddle(paddleX, Constants.PADDLE_Y, Constants.PADDLE_WIDTH, Constants.PADDLE_HEIGHT);
         ball = new Ball(Constants.BALL_RADIUS);
         lives = Constants.START_LIVES;
         score = 0;
-        // interface type: storage can be swapped without changing the game
-        storage = new InMemoryScoreStorage();
-        highScore = storage.loadHighScore();
-
         createBricks();
-        breakoutCanvas.addBricks(bricks);
-
-        addKeyListeners();
+        state = GameState.READY;
     }
 
     private void createBricks() {
@@ -77,6 +83,12 @@ public class GameEngine extends GraphicsProgram {
     }
 
     private void updateGame() {
+        // keys come from another thread, so reset inside the game loop
+        if (resetRequested) {
+            resetGame();
+            resetRequested = false;
+        }
+
         if (state == GameState.GAME_OVER || state == GameState.PAUSED || state == GameState.VICTORY) {
             return;
         }
@@ -156,6 +168,9 @@ public class GameEngine extends GraphicsProgram {
             } else if (state == GameState.PAUSED) {
                 state = GameState.RUNNING;
             }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_R) {
+            resetRequested = true;
         }
     }
 
