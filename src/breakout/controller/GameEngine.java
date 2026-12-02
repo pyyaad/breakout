@@ -29,7 +29,6 @@ public class GameEngine extends GraphicsProgram {
     private int highScore;
     private boolean leftPressed;
     private boolean rightPressed;
-    private boolean resetRequested;
 
     @Override
     public void init() {
@@ -82,13 +81,8 @@ public class GameEngine extends GraphicsProgram {
         }
     }
 
-    private void updateGame() {
-        // keys come from another thread, so reset inside the game loop
-        if (resetRequested) {
-            resetGame();
-            resetRequested = false;
-        }
-
+    // synchronized: keys can't change state mid-frame
+    private synchronized void updateGame() {
         if (state == GameState.GAME_OVER || state == GameState.PAUSED || state == GameState.VICTORY) {
             return;
         }
@@ -151,7 +145,7 @@ public class GameEngine extends GraphicsProgram {
     }
 
     @Override
-    public void keyPressed(KeyEvent e) {
+    public synchronized void keyPressed(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_LEFT) {
             leftPressed = true;
         }
@@ -170,7 +164,7 @@ public class GameEngine extends GraphicsProgram {
             }
         }
         if (e.getKeyCode() == KeyEvent.VK_R) {
-            resetRequested = true;
+            resetGame();
         }
     }
 
